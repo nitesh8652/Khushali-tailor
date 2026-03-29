@@ -1,0 +1,8 @@
+{
+  "name": "tailors-touch-static",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "start": "npx http-server . -p 5173"
+  }
+}

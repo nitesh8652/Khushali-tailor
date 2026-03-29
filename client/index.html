@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Tailor's Touch</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#/" class="logo">The Tailor's Touch</a>
+        <nav class="nav-links">
+          <a href="#/" data-link="home">Home</a>
+          <a href="#/shop" data-link="shop">Shop</a>
+          <a href="#/profile" data-link="orders" class="auth-only">My Orders</a>
+          <a href="#/admin/dashboard" class="admin-only admin-badge">Admin</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="#/cart" class="cart-link">
+            Cart <span id="cart-count" class="badge">0</span>
+          </a>
+          <div class="user-menu">
+            <button id="user-button" class="btn-secondary">User</button>
+            <div id="user-dropdown" class="dropdown">
+              <a href="#/profile">Profile</a>
+              <button id="logout-button" class="link-button">Logout</button>
+            </div>
+          </div>
+          <a href="#/login" id="login-link" class="btn-secondary">Login</a>
+          <button id="mobile-menu" class="btn-secondary mobile-only">Menu</button>
+        </div>
+      </div>
+      <div id="mobile-nav" class="mobile-nav">
+        <a href="#/" data-link="home">Home</a>
+        <a href="#/shop" data-link="shop">Shop</a>
+        <a href="#/profile" data-link="orders" class="auth-only">My Orders</a>
+        <a href="#/admin/dashboard" class="admin-only admin-badge">Admin</a>
+      </div>
+    </header>
+
+    <main class="container main">
+      <section data-view="home" class="view">
+        <div class="card hero">
+          <h1>Crafted For You.</h1>
+          <p>
+            Experience bespoke tailoring from fabric selection to final fit. Every stitch is
+            personalized to your measurements and style.
+          </p>
+          <div class="button-row">
+            <a class="btn-primary" href="#/shop">Browse Collection</a>
+            <a class="btn-secondary" href="#/how-it-works">How It Works</a>
+          </div>
+        </div>
+
+        <div id="how-it-works" class="section">
+          <h2>How It Works</h2>
+          <div class="grid-3">
+            <div class="card">
+              <h3>Choose Your Style</h3>
+              <p>Select from curated silhouettes for modern tailoring.</p>
+            </div>
+            <div class="card">
+              <h3>Enter Your Measurements</h3>
+              <p>Provide precise details so we cut to your fit.</p>
+            </div>
+            <div class="card">
+              <h3>We Stitch & Deliver</h3>
+              <p>Expert tailors craft and deliver to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2>Featured Categories</h2>
+          <div class="grid-5">
+            <a class="card category-card" href="#/shop?category=Kurta">Kurta</a>
+            <a class="card category-card" href="#/shop?category=Sherwani">Sherwani</a>
+            <a class="card category-card" href="#/shop?category=Pants">Pants</a>
+            <a class="card category-card" href="#/shop?category=Shirt">Shirt</a>
+            <a class="card category-card" href="#/shop?category=Suit">Suit</a>
+          </div>
+        </div>
+
+        <div class="card footer-strip">
+          Free delivery on orders above ₹2000
+        </div>
+      </section>
+
+      <section data-view="shop" class="view hidden">
+        <div class="shop-layout">
+          <aside class="card">
+            <h3>Filters</h3>
+            <div class="filter-group">
+              <p>Category</p>
+              <label><input type="checkbox" value="Kurta" class="cat-filter" /> Kurta</label>
+              <label><input type="checkbox" value="Sherwani" class="cat-filter" /> Sherwani</label>
+              <label><input type="checkbox" value="Pants" class="cat-filter" /> Pants</label>
+              <label><input type="checkbox" value="Shirt" class="cat-filter" /> Shirt</label>
+              <label><input type="checkbox" value="Suit" class="cat-filter" /> Suit</label>
+            </div>
+            <div class="filter-group">
+              <p>Price Range</p>
+              <input type="range" min="500" max="12000" value="12000" id="price-filter" />
+              <small id="price-value">Up to ₹12000</small>
+            </div>
+          </aside>
+          <div class="shop-content">
+            <div class="shop-header">
+              <h2>Shop</h2>
+              <input id="search-input" type="search" placeholder="Search for styles" />
+            </div>
+            <div id="product-grid" class="grid-3"></div>
+            <div id="empty-state" class="card hidden">No products found.</div>
+          </div>
+        </div>
+      </section>
+
+      <section data-view="product" class="view hidden">
+        <div id="product-detail" class="product-detail"></div>
+      </section>
+
+      <section data-view="cart" class="view hidden">
+        <div id="cart-view" class="cart-layout"></div>
+      </section>
+
+      <section data-view="checkout" class="view hidden">
+        <div id="checkout-view" class="checkout-layout"></div>
+      </section>
+
+      <section data-view="order" class="view hidden">
+        <div id="order-view" class="card"></div>
+      </section>
+
+      <section data-view="login" class="view hidden">
+        <div class="card auth-card">
+          <h2>Welcome back</h2>
+          <form id="login-form" class="form">
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Password<input type="password" name="password" required /></label>
+            <button class="btn-primary" type="submit">Login</button>
+            <p id="login-error" class="error-text"></p>
+          </form>
+          <p class="muted">Don't have an account? <a href="#/register">Register</a></p>
+        </div>
+      </section>
+
+      <section data-view="register" class="view hidden">
+        <div class="card auth-card">
+          <h2>Create your account</h2>
+          <form id="register-form" class="form">
+            <label>Full Name<input type="text" name="name" required /></label>
+            <label>Email<input type="email" name="email" required /></label>
+            <label>Password<input type="password" name="password" required /></label>
+            <label>Phone<input type="text" name="phone" /></label>
+            <label>Address<textarea name="address"></textarea></label>
+            <button class="btn-primary" type="submit">Register</button>
+            <p id="register-error" class="error-text"></p>
+          </form>
+          <p class="muted">Already have an account? <a href="#/login">Login</a></p>
+        </div>
+      </section>
+
+      <section data-view="profile" class="view hidden">
+        <div id="profile-view" class="profile-layout"></div>
+      </section>
+
+      <section data-view="admin-dashboard" class="view hidden">
+        <div id="admin-dashboard" class="admin-layout"></div>
+      </section>
+
+      <section data-view="admin-products" class="view hidden">
+        <div id="admin-products" class="admin-layout"></div>
+      </section>
+
+      <section data-view="admin-orders" class="view hidden">
+        <div id="admin-orders" class="admin-layout"></div>
+      </section>
+
+      <section data-view="not-found" class="view hidden">
+        <div class="card center">
+          <h2>Page not found</h2>
+          <a href="#/">Back to home</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <span>Crafted tailoring for modern men.</span>
+        <span>© 2026 The Tailor's Touch</span>
+      </div>
+    </footer>
+
+    <script src="app.js" defer></script>
+  </body>
+</html>
