@@ -17,20 +17,18 @@ const orderSchema = new mongoose.Schema(
     totalAmount: { type: Number, required: true, min: 0 },
     status: {
       type: String,
-      enum: [
-        "Pending",
-        "Confirmed",
-        "In Progress",
-        "Ready for Dispatch",
-        "Delivered",
-        "Cancelled"
-      ],
+      enum: ["Pending", "Confirmed", "In Progress", "Ready for Dispatch", "Delivered", "Cancelled"],
       default: "Pending"
     },
     paymentStatus: {
       type: String,
-      enum: ["Pending", "Paid", "Failed"],
+      enum: ["Pending", "Paid", "Failed", "COD"],
       default: "Pending"
+    },
+    paymentMethod: {
+      type: String,
+      enum: ["online", "cod"],
+      default: "online"
     },
     razorpayOrderId: { type: String, default: "" },
     deliveryAddress: { type: String, default: "" }

@@ -2,18 +2,26 @@ import asyncHandler from "express-async-handler";
 import Order from "../models/Order.js";
 
 export const createOrder = asyncHandler(async (req, res) => {
-  const { items, measurementId, totalAmount, deliveryAddress } = req.body;
+  const { items, measurementId, totalAmount, deliveryAddress, paymentMethod } = req.body;
   if (!items || items.length === 0) {
     res.status(400);
     throw new Error("Order items are required");
   }
+
+  const isCOD = paymentMethod === "cod";
+
   const order = await Order.create({
     userId: req.user._id,
     items,
     measurementId,
     totalAmount,
-    deliveryAddress
+    deliveryAddress,
+    paymentMethod: isCOD ? "cod" : "online",
+    // COD orders are auto-confirmed and marked with COD payment status
+    paymentStatus: isCOD ? "COD" : "Pending",
+    status: isCOD ? "Confirmed" : "Pending"
   });
+
   res.status(201).json(order);
 });
 
@@ -37,17 +45,14 @@ export const getOrderById = asyncHandler(async (req, res) => {
 });
 
 export const cancelOrder = asyncHandler(async (req, res) => {
-  const order = await Order.findOne({
-    _id: req.params.id,
-    userId: req.user._id
-  });
+  const order = await Order.findOne({ _id: req.params.id, userId: req.user._id });
   if (!order) {
     res.status(404);
     throw new Error("Order not found");
   }
-  if (order.status !== "Pending") {
+  if (!["Pending", "Confirmed"].includes(order.status)) {
     res.status(400);
-    throw new Error("Only pending orders can be cancelled");
+    throw new Error("Order cannot be cancelled at this stage");
   }
   order.status = "Cancelled";
   await order.save();
