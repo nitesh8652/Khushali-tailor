@@ -5,7 +5,7 @@ const productSchema = new mongoose.Schema(
     name: { type: String, required: true },
     category: {
       type: String,
-      enum: ["Kurta", "Sherwani", "Pants", "Shirt", "Suit"],
+      enum: ["Kurta", "Sherwani", "Pants", "Shirt", "Suit", "Blazer", "Dhoti"],
       required: true
     },
     fabricType: { type: String, default: "" },

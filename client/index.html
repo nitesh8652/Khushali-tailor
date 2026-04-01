@@ -1,62 +1,70 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>The Tailor's Touch</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
 
-    <!-- ── NAVBAR ─────────────────────────────────────────────── -->
-    <header class="navbar" id="navbar">
-      <div class="nav-top">
-        <div class="container nav-inner">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tailor's Touch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
 
-          <!-- Left: hamburger + nav links -->
-          <div class="nav-left">
-            <button id="mobile-menu" class="hamburger" aria-label="menu">
-              <span></span><span></span><span></span>
+<body>
+
+  <!-- ── NAVBAR ─────────────────────────────────────────────── -->
+  <header class="navbar" id="navbar">
+    <div class="nav-top">
+      <div class="container nav-inner">
+
+        <!-- Left: hamburger + nav links -->
+        <div class="nav-left">
+          <button id="mobile-menu" class="hamburger" aria-label="menu">
+            <span></span><span></span><span></span>
+          </button>
+          <nav class="nav-links">
+            <a href="#/">Home</a>
+            <a href="#/shop">Shop</a>
+            <a href="#/profile" class="auth-only">My Orders</a>
+            <a href="#/admin/dashboard" class="admin-only admin-badge">Admin</a>
+          </nav>
+        </div>
+
+        <!-- Centre: Logo -->
+        <a href="#/" class="logo">The Tailor's Touch</a>
+
+        <!-- Right: actions -->
+        <div class="nav-actions">
+          <a href="#/cart" class="cart-link" aria-label="cart">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span id="cart-count" class="cart-badge">0</span>
+          </a>
+          <div class="user-menu">
+            <button id="user-button" class="icon-btn" aria-label="account">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                <circle cx="12" cy="7" r="4" />
+              </svg>
             </button>
-            <nav class="nav-links">
-              <a href="#/">Home</a>
-              <a href="#/shop">Shop</a>
-              <a href="#/profile" class="auth-only">My Orders</a>
-              <a href="#/admin/dashboard" class="admin-only admin-badge">Admin</a>
-            </nav>
-          </div>
-
-          <!-- Centre: Logo -->
-          <a href="#/" class="logo">The Tailor's Touch</a>
-
-          <!-- Right: actions -->
-          <div class="nav-actions">
-            <a href="#/cart" class="cart-link" aria-label="cart">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-              <span id="cart-count" class="cart-badge">0</span>
-            </a>
-            <div class="user-menu">
-              <button id="user-button" class="icon-btn" aria-label="account">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-              </button>
-              <div id="user-dropdown" class="dropdown">
-                <a href="#/profile">Profile</a>
-                <button id="logout-button" class="dropdown-logout">Logout</button>
-              </div>
+            <div id="user-dropdown" class="dropdown">
+              <a href="#/profile">Profile</a>
+              <button id="logout-button" class="dropdown-logout">Logout</button>
             </div>
-            <a href="#/login" id="login-link" class="btn-outline-sm">Login</a>
           </div>
+          <a href="#/login" id="login-link" class="btn-outline-sm">Login</a>
         </div>
       </div>
+    </div>
 
-      <!-- Category strip -->
-      <div class="nav-strip">
+    <!-- Category strip -->
+    <!-- <div class="nav-strip">
         <div class="container nav-strip-inner">
           <a href="#/shop?category=Kurta">Kurta</a>
           <a href="#/shop?category=Sherwani">Sherwani</a>
@@ -67,305 +75,321 @@
           <a href="#/shop" class="strip-new">New Arrivals</a>
           <a href="#/shop">Sale</a>
         </div>
+      </div> -->
+
+    <!-- Mobile nav -->
+    <div id="mobile-nav" class="mobile-nav">
+      <a href="#/">Home</a>
+      <a href="#/shop">Shop</a>
+      <a href="#/shop?category=Kurta">Kurta</a>
+      <a href="#/shop?category=Sherwani">Sherwani</a>
+      <a href="#/shop?category=Suit">Suit</a>
+      <a href="#/profile" class="auth-only">My Orders</a>
+      <a href="#/admin/dashboard" class="admin-only">Admin</a>
+    </div>
+  </header>
+
+  <!-- ── MAIN ───────────────────────────────────────────────── -->
+  <main class="main">
+
+    <!-- HOME -->
+    <section data-view="home" class="view">
+
+      <!-- Hero -->
+      <div class="hero">
+        <div class="hero-image-wrap">
+          <img
+            src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="Tailoring" class="hero-img" />
+          <div class="hero-overlay"></div>
+        </div>
+        <div class="hero-content">
+          <p class="hero-eyebrow">Bespoke Tailoring</p>
+          <h1 class="hero-title">Crafted<br /><em>For You.</em></h1>
+          <p class="hero-sub">
+            Experience fine tailoring from fabric selection to final fit.<br />
+            Every stitch personalised to your measurements and style.
+          </p>
+          <a href="#/shop" class="hero-cta">
+            Start shopping
+            <span class="hero-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <line x1="5" y1="12" x2="19" y2="12" />
+                <polyline points="12 5 19 12 12 19" />
+              </svg>
+            </span>
+          </a>
+        </div>
+        <div class="hero-nav">
+          <button class="hero-nav-btn" id="hero-prev">&#8249;</button>
+          <button class="hero-nav-btn" id="hero-next">&#8250;</button>
+        </div>
       </div>
 
-      <!-- Mobile nav -->
-      <div id="mobile-nav" class="mobile-nav">
-        <a href="#/">Home</a>
+      <!-- Trust strip -->
+      <div class="trust-strip">
+        <div class="container trust-inner">
+          <span>✦ Free delivery above ₹2000</span>
+          <span>✦ 100% Custom Tailored</span>
+          <span>✦ 14-Day Alterations</span>
+          <span>✦ Cash on Delivery Available</span>
+        </div>
+      </div>
+
+      <!-- Categories -->
+      <div class="container section-gap">
+        <div class="section-header">
+          <h2 class="section-title">Shop by Category</h2>
+          <a href="#/shop" class="section-link">View all →</a>
+        </div>
+        <div class="cat-grid">
+          <a class="cat-card cat-kurta" href="#/shop?category=Kurta">
+            <div class="cat-label">Kurta</div>
+          </a>
+          <a class="cat-card cat-sherwani" href="#/shop?category=Sherwani">
+            <div class="cat-label">Sherwani</div>
+          </a>
+          <a class="cat-card cat-suit" href="#/shop?category=Suit">
+            <div class="cat-label">Suit</div>
+          </a>
+          <a class="cat-card cat-shirt" href="#/shop?category=Shirt">
+            <div class="cat-label">Shirt</div>
+          </a>
+          <a class="cat-card cat-pants" href="#/shop?category=Pants">
+            <div class="cat-label">Pants</div>
+          </a>
+          <a class="cat-card cat-blazer" href="#/shop?category=Blazer">
+            <div class="cat-label">Blazer</div>
+          </a>
+          <a class="cat-card cat-dhoti" href="#/shop?category=Dhoti">
+            <div class="cat-label">Dhoti</div>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- How it works -->
+      <div class="how-section">
+        <div class="container">
+          <div class="section-header centered">
+            <h2 class="section-title">How It Works</h2>
+            <p class="section-sub">Three steps to your perfect fit</p>
+          </div>
+          <div class="how-grid">
+            <div class="how-card">
+              <div class="how-number">01</div>
+              <h3>Choose Your Style</h3>
+              <p>Browse our curated collection of silhouettes and fabrics.</p>
+            </div>
+            <div class="how-card">
+              <div class="how-number">02</div>
+              <h3>Your Measurements</h3>
+              <p>Enter your precise measurements for a cut made only for you.</p>
+            </div>
+            <div class="how-card">
+              <div class="how-number">03</div>
+              <h3>We Stitch & Deliver</h3>
+              <p>Expert tailors craft and deliver straight to your doorstep.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- SHOP -->
+    <section data-view="shop" class="view hidden">
+      <div class="container page-gap">
+        <div class="page-title-row">
+          <h1 class="page-title">Collection</h1>
+        </div>
+        <div class="shop-layout">
+          <aside class="filter-panel">
+            <h3 class="filter-heading">Filters</h3>
+            <div class="filter-group">
+              <p class="filter-label">Category</p>
+              <label class="filter-item"><input type="checkbox" value="Kurta" class="cat-filter" /> Kurta</label>
+              <label class="filter-item"><input type="checkbox" value="Sherwani" class="cat-filter" /> Sherwani</label>
+              <label class="filter-item"><input type="checkbox" value="Pants" class="cat-filter" /> Pants</label>
+              <label class="filter-item"><input type="checkbox" value="Shirt" class="cat-filter" /> Shirt</label>
+              <label class="filter-item"><input type="checkbox" value="Blazer" class="cat-filter" /> Blazer</label>
+              <label class="filter-item"><input type="checkbox" value="Dhoti" class="cat-filter" /> Dhoti</label>
+
+              <label class="filter-item"><input type="checkbox" value="Suit" class="cat-filter" /> Suit</label>
+            </div>
+            <div class="filter-group">
+              <p class="filter-label">Price Range</p>
+              <input type="range" min="500" max="12000" value="12000" id="price-filter" class="range-input" />
+              <small id="price-value" class="range-value">Up to ₹12000</small>
+            </div>
+          </aside>
+          <div class="shop-content">
+            <div class="shop-header">
+              <div class="search-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                  stroke-width="2">
+                  <circle cx="11" cy="11" r="8" />
+                  <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                </svg>
+                <input id="search-input" type="search" placeholder="Search styles…" class="search-input" />
+              </div>
+            </div>
+            <div id="product-grid" class="product-grid"></div>
+            <div id="empty-state" class="empty-state hidden">
+              <p>No products found.</p>
+              <a href="#/shop" class="btn-outline-sm">Clear filters</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT DETAIL -->
+    <section data-view="product" class="view hidden">
+      <div class="container page-gap">
+        <div id="product-detail"></div>
+      </div>
+    </section>
+
+    <!-- CART -->
+    <section data-view="cart" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">Your Cart</h1>
+        <div id="cart-view" class="cart-layout"></div>
+      </div>
+    </section>
+
+    <!-- CHECKOUT -->
+    <section data-view="checkout" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">Checkout</h1>
+        <div id="checkout-view" class="checkout-layout"></div>
+      </div>
+    </section>
+
+    <!-- ORDER TRACKING -->
+    <section data-view="order" class="view hidden">
+      <div class="container page-gap">
+        <div id="order-view"></div>
+      </div>
+    </section>
+
+    <!-- LOGIN -->
+    <section data-view="login" class="view hidden">
+      <div class="container page-gap auth-page">
+        <div class="auth-card">
+          <div class="auth-brand">✦</div>
+          <h2 class="auth-title">Welcome back</h2>
+          <p class="auth-sub">Sign in to your account</p>
+          <form id="login-form" class="form">
+            <div class="field">
+              <label class="field-label">Email</label>
+              <input type="email" name="email" class="field-input" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Password</label>
+              <input type="password" name="password" class="field-input" placeholder="••••••••" required />
+            </div>
+            <button class="btn-primary" type="submit">Sign in</button>
+            <p id="login-error" class="error-text"></p>
+          </form>
+          <p class="auth-footer">Don't have an account? <a href="#/register">Register</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section data-view="register" class="view hidden">
+      <div class="container page-gap auth-page">
+        <div class="auth-card">
+          <div class="auth-brand">✦</div>
+          <h2 class="auth-title">Create Account</h2>
+          <p class="auth-sub">Join and get tailored fits</p>
+          <form id="register-form" class="form">
+            <div class="field">
+              <label class="field-label">Full Name</label>
+              <input type="text" name="name" class="field-input" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Email</label>
+              <input type="email" name="email" class="field-input" placeholder="you@example.com" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Password</label>
+              <input type="password" name="password" class="field-input" placeholder="••••••••" required />
+            </div>
+            <div class="field">
+              <label class="field-label">Phone</label>
+              <input type="text" name="phone" class="field-input" placeholder="+91 98765 43210" />
+            </div>
+            <div class="field">
+              <label class="field-label">Address</label>
+              <textarea name="address" class="field-input field-textarea" placeholder="Delivery address"></textarea>
+            </div>
+            <button class="btn-primary" type="submit">Create account</button>
+            <p id="register-error" class="error-text"></p>
+          </form>
+          <p class="auth-footer">Already have an account? <a href="#/login">Login</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section data-view="profile" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">My Account</h1>
+        <div id="profile-view" class="profile-layout"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN -->
+    <section data-view="admin-dashboard" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">Dashboard</h1>
+        <div id="admin-dashboard"></div>
+      </div>
+    </section>
+    <section data-view="admin-products" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">Products</h1>
+        <div id="admin-products"></div>
+      </div>
+    </section>
+    <section data-view="admin-orders" class="view hidden">
+      <div class="container page-gap">
+        <h1 class="page-title">All Orders</h1>
+        <div id="admin-orders"></div>
+      </div>
+    </section>
+
+    <!-- 404 -->
+    <section data-view="not-found" class="view hidden">
+      <div class="container page-gap not-found">
+        <h2>404 — Page not found</h2>
+        <a href="#/" class="btn-primary">Back to home</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ── FOOTER ─────────────────────────────────────────────── -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="logo">The Tailor's Touch</span>
+        <p>Bespoke tailoring for modern men.</p>
+      </div>
+      <div class="footer-links">
         <a href="#/shop">Shop</a>
         <a href="#/shop?category=Kurta">Kurta</a>
-        <a href="#/shop?category=Sherwani">Sherwani</a>
         <a href="#/shop?category=Suit">Suit</a>
-        <a href="#/profile" class="auth-only">My Orders</a>
-        <a href="#/admin/dashboard" class="admin-only">Admin</a>
+        <a href="#/shop?category=Sherwani">Sherwani</a>
       </div>
-    </header>
+      <div class="footer-copy">© 2026 The Tailor's Touch</div>
+    </div>
+  </footer>
 
-    <!-- ── MAIN ───────────────────────────────────────────────── -->
-    <main class="main">
+  <script src="app.js" defer></script>
+</body>
 
-      <!-- HOME -->
-      <section data-view="home" class="view">
-
-        <!-- Hero -->
-        <div class="hero">
-          <div class="hero-image-wrap">
-            <img
-              src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-              alt="Tailoring"
-              class="hero-img"
-            />
-            <div class="hero-overlay"></div>
-          </div>
-          <div class="hero-content">
-            <p class="hero-eyebrow">Bespoke Tailoring</p>
-            <h1 class="hero-title">Crafted<br/><em>For You.</em></h1>
-            <p class="hero-sub">
-              Experience fine tailoring from fabric selection to final fit.<br/>
-              Every stitch personalised to your measurements and style.
-            </p>
-            <a href="#/shop" class="hero-cta">
-              Start shopping
-              <span class="hero-arrow">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-              </span>
-            </a>
-          </div>
-          <div class="hero-nav">
-            <button class="hero-nav-btn" id="hero-prev">&#8249;</button>
-            <button class="hero-nav-btn" id="hero-next">&#8250;</button>
-          </div>
-        </div>
-
-        <!-- Trust strip -->
-        <div class="trust-strip">
-          <div class="container trust-inner">
-            <span>✦ Free delivery above ₹2000</span>
-            <span>✦ 100% Custom Tailored</span>
-            <span>✦ 14-Day Alterations</span>
-            <span>✦ Cash on Delivery Available</span>
-          </div>
-        </div>
-
-        <!-- Categories -->
-        <div class="container section-gap">
-          <div class="section-header">
-            <h2 class="section-title">Shop by Category</h2>
-            <a href="#/shop" class="section-link">View all →</a>
-          </div>
-          <div class="cat-grid">
-            <a class="cat-card cat-kurta" href="#/shop?category=Kurta">
-              <div class="cat-label">Kurta</div>
-            </a>
-            <a class="cat-card cat-sherwani" href="#/shop?category=Sherwani">
-              <div class="cat-label">Sherwani</div>
-            </a>
-            <a class="cat-card cat-suit" href="#/shop?category=Suit">
-              <div class="cat-label">Suit</div>
-            </a>
-            <a class="cat-card cat-shirt" href="#/shop?category=Shirt">
-              <div class="cat-label">Shirt</div>
-            </a>
-            <a class="cat-card cat-pants" href="#/shop?category=Pants">
-              <div class="cat-label">Pants</div>
-            </a>
-          </div>
-        </div>
-
-        <!-- How it works -->
-        <div class="how-section">
-          <div class="container">
-            <div class="section-header centered">
-              <h2 class="section-title">How It Works</h2>
-              <p class="section-sub">Three steps to your perfect fit</p>
-            </div>
-            <div class="how-grid">
-              <div class="how-card">
-                <div class="how-number">01</div>
-                <h3>Choose Your Style</h3>
-                <p>Browse our curated collection of silhouettes and fabrics.</p>
-              </div>
-              <div class="how-card">
-                <div class="how-number">02</div>
-                <h3>Your Measurements</h3>
-                <p>Enter your precise measurements for a cut made only for you.</p>
-              </div>
-              <div class="how-card">
-                <div class="how-number">03</div>
-                <h3>We Stitch & Deliver</h3>
-                <p>Expert tailors craft and deliver straight to your doorstep.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </section>
-
-      <!-- SHOP -->
-      <section data-view="shop" class="view hidden">
-        <div class="container page-gap">
-          <div class="page-title-row">
-            <h1 class="page-title">Collection</h1>
-          </div>
-          <div class="shop-layout">
-            <aside class="filter-panel">
-              <h3 class="filter-heading">Filters</h3>
-              <div class="filter-group">
-                <p class="filter-label">Category</p>
-                <label class="filter-item"><input type="checkbox" value="Kurta" class="cat-filter" /> Kurta</label>
-                <label class="filter-item"><input type="checkbox" value="Sherwani" class="cat-filter" /> Sherwani</label>
-                <label class="filter-item"><input type="checkbox" value="Pants" class="cat-filter" /> Pants</label>
-                <label class="filter-item"><input type="checkbox" value="Shirt" class="cat-filter" /> Shirt</label>
-                <label class="filter-item"><input type="checkbox" value="Suit" class="cat-filter" /> Suit</label>
-              </div>
-              <div class="filter-group">
-                <p class="filter-label">Price Range</p>
-                <input type="range" min="500" max="12000" value="12000" id="price-filter" class="range-input" />
-                <small id="price-value" class="range-value">Up to ₹12000</small>
-              </div>
-            </aside>
-            <div class="shop-content">
-              <div class="shop-header">
-                <div class="search-wrap">
-                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                  <input id="search-input" type="search" placeholder="Search styles…" class="search-input" />
-                </div>
-              </div>
-              <div id="product-grid" class="product-grid"></div>
-              <div id="empty-state" class="empty-state hidden">
-                <p>No products found.</p>
-                <a href="#/shop" class="btn-outline-sm">Clear filters</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- PRODUCT DETAIL -->
-      <section data-view="product" class="view hidden">
-        <div class="container page-gap">
-          <div id="product-detail"></div>
-        </div>
-      </section>
-
-      <!-- CART -->
-      <section data-view="cart" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">Your Cart</h1>
-          <div id="cart-view" class="cart-layout"></div>
-        </div>
-      </section>
-
-      <!-- CHECKOUT -->
-      <section data-view="checkout" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">Checkout</h1>
-          <div id="checkout-view" class="checkout-layout"></div>
-        </div>
-      </section>
-
-      <!-- ORDER TRACKING -->
-      <section data-view="order" class="view hidden">
-        <div class="container page-gap">
-          <div id="order-view"></div>
-        </div>
-      </section>
-
-      <!-- LOGIN -->
-      <section data-view="login" class="view hidden">
-        <div class="container page-gap auth-page">
-          <div class="auth-card">
-            <div class="auth-brand">✦</div>
-            <h2 class="auth-title">Welcome back</h2>
-            <p class="auth-sub">Sign in to your account</p>
-            <form id="login-form" class="form">
-              <div class="field">
-                <label class="field-label">Email</label>
-                <input type="email" name="email" class="field-input" placeholder="you@example.com" required />
-              </div>
-              <div class="field">
-                <label class="field-label">Password</label>
-                <input type="password" name="password" class="field-input" placeholder="••••••••" required />
-              </div>
-              <button class="btn-primary" type="submit">Sign in</button>
-              <p id="login-error" class="error-text"></p>
-            </form>
-            <p class="auth-footer">Don't have an account? <a href="#/register">Register</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- REGISTER -->
-      <section data-view="register" class="view hidden">
-        <div class="container page-gap auth-page">
-          <div class="auth-card">
-            <div class="auth-brand">✦</div>
-            <h2 class="auth-title">Create Account</h2>
-            <p class="auth-sub">Join and get tailored fits</p>
-            <form id="register-form" class="form">
-              <div class="field">
-                <label class="field-label">Full Name</label>
-                <input type="text" name="name" class="field-input" placeholder="Your name" required />
-              </div>
-              <div class="field">
-                <label class="field-label">Email</label>
-                <input type="email" name="email" class="field-input" placeholder="you@example.com" required />
-              </div>
-              <div class="field">
-                <label class="field-label">Password</label>
-                <input type="password" name="password" class="field-input" placeholder="••••••••" required />
-              </div>
-              <div class="field">
-                <label class="field-label">Phone</label>
-                <input type="text" name="phone" class="field-input" placeholder="+91 98765 43210" />
-              </div>
-              <div class="field">
-                <label class="field-label">Address</label>
-                <textarea name="address" class="field-input field-textarea" placeholder="Delivery address"></textarea>
-              </div>
-              <button class="btn-primary" type="submit">Create account</button>
-              <p id="register-error" class="error-text"></p>
-            </form>
-            <p class="auth-footer">Already have an account? <a href="#/login">Login</a></p>
-          </div>
-        </div>
-      </section>
-
-      <!-- PROFILE -->
-      <section data-view="profile" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">My Account</h1>
-          <div id="profile-view" class="profile-layout"></div>
-        </div>
-      </section>
-
-      <!-- ADMIN -->
-      <section data-view="admin-dashboard" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">Dashboard</h1>
-          <div id="admin-dashboard"></div>
-        </div>
-      </section>
-      <section data-view="admin-products" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">Products</h1>
-          <div id="admin-products"></div>
-        </div>
-      </section>
-      <section data-view="admin-orders" class="view hidden">
-        <div class="container page-gap">
-          <h1 class="page-title">All Orders</h1>
-          <div id="admin-orders"></div>
-        </div>
-      </section>
-
-      <!-- 404 -->
-      <section data-view="not-found" class="view hidden">
-        <div class="container page-gap not-found">
-          <h2>404 — Page not found</h2>
-          <a href="#/" class="btn-primary">Back to home</a>
-        </div>
-      </section>
-
-    </main>
-
-    <!-- ── FOOTER ─────────────────────────────────────────────── -->
-    <footer class="footer">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <span class="logo">The Tailor's Touch</span>
-          <p>Bespoke tailoring for modern men.</p>
-        </div>
-        <div class="footer-links">
-          <a href="#/shop">Shop</a>
-          <a href="#/shop?category=Kurta">Kurta</a>
-          <a href="#/shop?category=Suit">Suit</a>
-          <a href="#/shop?category=Sherwani">Sherwani</a>
-        </div>
-        <div class="footer-copy">© 2026 The Tailor's Touch</div>
-      </div>
-    </footer>
-
-    <script src="app.js" defer></script>
-  </body>
 </html>

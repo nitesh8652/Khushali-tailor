@@ -333,6 +333,7 @@ button { font-family: inherit; cursor: pointer; }
   color: #fff;
   margin-bottom: 20px;
 }
+
 .hero-title em {
   font-style: italic;
   color: #e8d8b8;
@@ -436,6 +437,11 @@ button { font-family: inherit; cursor: pointer; }
   grid-template-columns: repeat(5, 1fr);
   gap: 14px;
 }
+
+.cat-blazer { background-image: url('https://images.unsplash.com/photo-1598915850252-fb07ad1e6768?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); background-color: #2d2d2d; }
+.cat-dhoti  { background-image: url('https://images.unsplash.com/photo-1763395262659-74a6adf6efe0?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'); background-color: #c8a97e; }
+
+
 .cat-card {
   aspect-ratio: 3/4;
   border-radius: var(--r-md);
@@ -954,6 +960,11 @@ button { font-family: inherit; cursor: pointer; }
 .not-found { text-align: center; padding: 100px 0; display: grid; gap: 20px; justify-items: center; }
 .not-found h2 { font-family: 'Cormorant Garamond', serif; font-size: 40px; font-weight: 700; }
 
+
+
+
+
+
 /* ── TOAST ───────────────────────────────────────────────────── */
 #toast-container {
   position: fixed;
@@ -980,7 +991,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* ── RESPONSIVE ──────────────────────────────────────────────── */
 @media (max-width: 1024px) {
-  .cat-grid { grid-template-columns: repeat(3, 1fr); }
+.cat-grid { grid-template-columns: repeat(7, 1fr); }
+
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
 

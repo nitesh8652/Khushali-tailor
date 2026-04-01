@@ -22,12 +22,61 @@ const products = [
     images: ["http://localhost:5000/images/kuta2.jpg"]
   },
   {
+    name: "Midnight Cotton Dhoti",
+    category: "Dhoti",
+    fabricType: "Silk Blend",
+    description: "Smooth silk blend kurta for evening occasions.",
+    price: 1899,
+    images: ["http://localhost:5000/images/dhoti1.jpg"]
+  },
+  {
+    name: "Set Of 4 Cotton Dhoti",
+    category: "Dhoti",
+    fabricType: "Silk Blend",
+    description: "Smooth silk blend kurta for evening occasions.",
+    price: 6899,
+    images: ["http://localhost:5000/images/dhoti2.jpg"]
+  },
+  {
+    name: "Midnight Cotton Dhoti",
+    category: "Dhoti",
+    fabricType: "Silk Blend",
+    description: "Smooth silk blend kurta for evening occasions.",
+    price: 1899,
+    images: ["http://localhost:5000/images/dhoti3.jpg"]
+  },
+  {
     name: "Royal Sherwani",
     category: "Sherwani",
     fabricType: "Brocade",
     description: "Statement sherwani with subtle embroidery.",
     price: 6499,
     images: ["http://localhost:5000/images/shervani1.jpg"]
+  },
+
+  {
+    name: "Royal Black Blazer",
+    category: "Blazer",
+    fabricType: "Brocade",
+    description: "Statement sherwani with subtle embroidery.",
+    price: 6499,
+    images: ["http://localhost:5000/images/blazer1.jpg"]
+  },
+  {
+    name: "Simple Blazer",
+    category: "Blazer",
+    fabricType: "Brocade",
+    description: "Statement sherwani with subtle embroidery.",
+    price: 6499,
+    images: ["http://localhost:5000/images/blazer2.jpg"]
+  },
+  {
+    name: "Grey Blazer",
+    category: "Blazer",
+    fabricType: "Brocade",
+    description: "Statement sherwani with subtle embroidery.",
+    price: 6499,
+    images: ["http://localhost:5000/images/blazer3.jpg"]
   },
   {
     name: "Heritage Sherwani",
